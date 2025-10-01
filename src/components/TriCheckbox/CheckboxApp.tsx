@@ -1,22 +1,50 @@
-import React, { useState, useRef } from "react";
-
-const items = [
-  { id: "1", label: "Child Checkbox 1" },
-  { id: "2", label: "Child Checkbox 2" },
-  { id: "3", label: "Child Checkbox 3" },
-];
+import React, { useState, useEffect, useCallback, useRef } from "react";
+import { useItemsData } from "./useItemsData";
 
 export const TriStateCheckbox = () => {
   const [parentChecked, setParentChecked] = useState<boolean>(false);
-  const childChecked = [false, false, false];
+  const [childChecked, setChildChecked] = useState<boolean[]>([]);
   const parentRef = useRef<HTMLInputElement>(null);
+  const items = useItemsData();
 
-  const handleParentChange = () => {
-    const newParentChecked = parentChecked !== true;
-    setParentChecked(newParentChecked);
-  };
+  const handleParentChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const currentVal = !parentChecked
+    setParentChecked(currentVal);
+     const localChildChecked = [...childChecked];
+     for(let i = 0;i<localChildChecked.length;i++) {
+      localChildChecked[i] = currentVal ? true: false;
+     }
+     setChildChecked([...localChildChecked]);
+  }, [childChecked]);
 
-  const handleChildChange = () => {};
+  const handleChildChange = useCallback((idx: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    if(!parentRef?.current)return;
+    let totalChecked = 0;
+    const localChildChecked = [...childChecked];
+    localChildChecked[idx] = e.target.checked;
+    localChildChecked.forEach((item) => {
+      if(item) totalChecked += 1;
+    })
+    setChildChecked(localChildChecked);
+    if(totalChecked === items.length) {
+      setParentChecked(true);
+      parentRef.current.indeterminate = false;
+    } else if (totalChecked > 0) {
+      parentRef.current.indeterminate = true;
+    }else {
+      setParentChecked(false);
+      parentRef.current.indeterminate = false;
+    }
+  }, [childChecked, parentRef]);
+
+  const init = useCallback(() => {
+    const localChildChecked = Array(items.length).fill(false);
+    setChildChecked(localChildChecked);
+  }, [])
+
+  useEffect(() => {
+    init()
+  }, [init]);
 
   return (
     <div className="tri-state-checkbox">
@@ -38,7 +66,7 @@ export const TriStateCheckbox = () => {
             <input
               type="checkbox"
               checked={childChecked[index] || false}
-              onChange={handleChildChange}
+              onChange={handleChildChange(index)}
               id={item.id}
             />
             <label htmlFor={item.id} className="checkbox-label">
