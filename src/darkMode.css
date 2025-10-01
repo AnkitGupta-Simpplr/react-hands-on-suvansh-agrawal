@@ -1,0 +1,554 @@
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  background-color: #121212; /* Dark background */
+  color: #e0e0e0; /* Light text color */
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  background-color: #1e1e1e; /* Darker header */
+  color: #ffffff;
+  text-align: center;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #1f1f1f; /* Dark background color for sidebar */
+  color: #e0e0e0; /* Light text color for better contrast */
+  padding: 20px; /* Increased padding for a more spacious look */
+  border-right: 1px solid #333; /* Subtle border to separate sidebar */
+}
+
+/* Sidebar list */
+.sidebar ul {
+  list-style-type: none; /* Remove list dots */
+  padding: 0;
+  margin: 0;
+}
+
+/* Sidebar links */
+.sidebar a {
+  display: inline;
+  padding: 10px 15px;
+  color: #e0e0e0; /* Light text color */
+  background-color: #2a2a2a;
+  border-radius: 4px; /* Slight rounding of corners */
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+}
+
+/* Hover effect for links */
+.sidebar a:hover {
+  background-color: #444; /* Darker background on hover */
+}
+
+/* Active link styling */
+.sidebar a.active {
+  background-color: #007bff; /* Blue background for active link */
+  color: #ffffff; /* White text for active link */
+}
+
+.content-area {
+  flex: 1;
+  padding: 20px;
+  background-color: #181818; /* Darker content background */
+}
+
+button {
+  background-color: #007bff;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  margin: 0 10px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:active {
+  background-color: #004085;
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.counter-container {
+  display: inline-block;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #2a2a2a; /* Darker counter background */
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #ffffff; /* Lighter label color */
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 80%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #555; /* Darker border */
+  border-radius: 4px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  background-color: #2a2a2a; /* Darker input background */
+  color: #ffffff; /* Light input text */
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.error {
+  color: #ff6b6b; /* Light red for error text */
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.todoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #2a2a2a; /* Darker todo item background */
+  border: 1px solid #444; /* Darker border */
+  border-radius: 4px;
+}
+
+li {
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+li span {
+  flex-grow: 1;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+li span:hover {
+  color: #007bff;
+}
+
+li span.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+li button {
+  background-color: #dc3545;
+  padding: 5px 8px;
+}
+
+li button:hover {
+  background-color: #c82333;
+}
+
+.guidelinesButton {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+}
+
+.guidelinesContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tri-state-checkbox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 20px;
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  margin: 5px 0;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  appearance: none;
+  border: 2px solid #007bff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.checkbox-wrapper input[type="checkbox"]:checked::after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-left: 3px;
+}
+
+.checkbox-wrapper input[type="checkbox"]:indeterminate {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.checkbox-wrapper input[type="checkbox"]:indeterminate::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 2px;
+  background-color: white;
+  margin: 6px auto;
+}
+
+.checkbox-label {
+  font-size: 16px;
+  color: #e0e0e0; /* Light text color */
+}
+
+/* Container for guidelines */
+.guidelines-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #1e1e1e; /* Darker background */
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Main heading */
+.guidelines-container h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+/* Main paragraph */
+.guidelines-container p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #bbbbbb;
+}
+
+/* List styling */
+.guidelines-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.guidelines-list > li {
+  margin-bottom: 15px;
+}
+
+.guidelines-list ul {
+  margin-top: 10px;
+  margin-left: 20px;
+  list-style-type: disc;
+}
+
+.guidelines-list strong {
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.guidelines-list li {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #bbbbbb;
+}
+
+.guidelines-list li ul li {
+  margin-bottom: 10px;
+}
+
+.weather-container {
+  background-color: #1e1e1e;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 300px;
+  margin: auto;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.city-name {
+  font-size: 1.8em;
+  color: #e0e0e0;
+  margin-bottom: 10px;
+}
+
+.temperature {
+  font-size: 1.5em;
+  color: #ff6b6b;
+  margin: 5px 0;
+}
+
+.condition {
+  font-size: 1.2em;
+  color: #3498db;
+  margin: 5px 0;
+}
+
+.loading-message {
+  font-size: 1.2em;
+  color: #3498db;
+  text-align: center;
+  margin: 20px 0;
+  animation: pulse 1.5s infinite;
+}
+
+.error-message {
+  font-size: 1.2em;
+  color: #ff6b6b;
+  text-align: center;
+  margin: 20px 0;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.task-list {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 25px;
+  background-color: #1e1e1e;
+  border: 1px solid #555;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.task-list ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-list li {
+  background-color: #2a2a2a;
+  margin: 10px 0;
+  padding: 15px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  font-size: 18px;
+  color: #e0e0e0;
+}
+
+.task-list li.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.folder-tree {
+  background-color: #121212;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.folder {
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.file {
+  color: #b0b0b0;
+}
+
+.folder-tree ul {
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+.folder-tree li {
+  margin-bottom: 10px;
+}
+
+.error-boundary-container {
+  padding: 20px;
+  margin: 20px 0;
+  background-color: #2a2a2a; /* Dark background */
+  color: #ff6b6b; /* Light red text */
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-size: 1.2em;
+}
+
+.pagination-button {
+  margin: 0 5px;
+  padding: 8px 16px; /* Slightly increased padding for a better clickable area */
+  border: 1px solid #007bff;
+  background-color: #2a2a2a; /* Dark background color */
+  color: #e0e0e0; /* Light text color for contrast */
+  cursor: pointer;
+  border-radius: 4px; /* Rounded corners for a modern look */
+  transition: background-color 0.3s, color 0.3s; /* Smooth transition for hover effects */
+}
+
+/* Hover state for pagination buttons */
+.pagination-button:hover:not(.active) {
+  background-color: #007bff; /* Blue background on hover */
+  color: #ffffff; /* White text on hover */
+}
+
+/* Active pagination button styling */
+.pagination-button.active {
+  background-color: #007bff; /* Blue background for active button */
+  color: #ffffff; /* White text for active button */
+  border-color: #0056b3; /* Slightly darker border for active state */
+}
+
+/* Disabled state for pagination buttons */
+.pagination-button:disabled {
+  opacity: 0.5; /* Reduced opacity for disabled button */
+  cursor: not-allowed; /* Change cursor to indicate disabled state */
+  background-color: #444; /* Darker background for disabled button */
+  border-color: #555; /* Subtle border color for disabled button */
+}
+
+.user-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #444; /* Darker border for separation */
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #333; /* Dark background for each item */
+  border-radius: 4px; /* Rounded corners for a cleaner look */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Softer shadow for depth */
+}
+
+/* User avatar image */
+.user-avatar {
+  border-radius: 50%; /* Circular avatar */
+  width: 50px; /* Fixed size */
+  height: 50px; /* Fixed size */
+  margin-right: 15px; /* Space between image and text */
+  border: 2px solid #555; /* Border to make avatar stand out */
+}
+
+/* Container for user information */
+.user-info {
+  flex: 1; /* Allow the info to take up remaining space */
+}
+
+/* User name styling */
+.user-name {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0;
+  color: #e0e0e0; /* Light text color */
+}
+
+/* User email styling */
+.user-email {
+  font-size: 14px;
+  color: #aaaaaa; /* Softer text color */
+  margin: 5px 0 0 0; /* Top margin only */
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #007bff; /* Bright blue color to indicate progress */
+  animation: pulse 1.5s infinite; /* Keep the pulsing effect for loading */
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #333;
+  color: #fff;
+}
+
+.logo-container {
+  margin-right: 15px;
+  margin-left: 20px;
+}
+
+.logo {
+  width: 80px;
+  height: 100px;
+}
+
+.title {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
